@@ -1,0 +1,71 @@
+
+## Keywords (25 total)
+
+1. Code Structure & Packages
+
+• package — Defines the package/namespace of the source file.
+• import — Includes external packages into your code.
+
+2. Declaration & Types
+
+• var — Declares a variable with an explicit or inferred type.
+• const — Declares a constant value.
+• type — Declares a new user-defined type (like structs or interfaces).
+• struct — Defines a sequence of named fields (a collection of data).
+• interface — Defines a set of method signatures.
+• func — Declares a function or method.
+• map — Declares an associative array/hash table type.
+• chan — Declares a channel type for concurrent communication.
+
+3. Flow Control & Conditionals
+
+• if — Starts a conditional statement.
+• else — Defines the fallback path for an if statement.
+• switch — Starts a multi-way conditional statement.
+• case — Specifies an option inside a switch or select block.
+• default — Specifies the fallback option inside a switch or select block.
+• for — The only keyword used for loops in Go (handles standard loops, while loops, and range loops).
+• range — Iterates over elements in a loop (maps, slices, arrays, strings, or channels).
+
+4. Loop & Execution Control
+
+• break — Exits a loop or switch block immediately.
+• continue — Skips the rest of the current loop iteration and moves to the next.
+• fallthrough — Forces execution to flow to the next case in a switch statement.
+• goto — Jumps execution to a specific labeled point in the code.
+• return — Exits a function and optionally passes back values.
+
+5. Concurrency & Deferred Cleanup
+
+• go — Starts a new concurrent goroutine.
+• select — Waits on multiple channel operations.
+• defer — Postpones the execution of a function until the surrounding function returns (ideal for cleanup tasks like closing files).
+
+## Predeclared identifiers (44 total)
+
+1. Types (22)
+
+These represent all of Go's built-in primitive types, interface types, and generic constraints:
+• Booleans & Strings: bool, string
+• Integers (Signed): int, int8, int16, int32, int64
+• Integers (Unsigned): uint, uint8, uint16, uint32, uint64, uintptr
+• Floating-point & Complex: float32, float64, complex64, complex128
+• Aliases: byte (alias for uint8), rune (alias for int32)
+• Special Types: error (built-in interface)
+• Generics (Go 1.18+): any (alias for interface{}), comparable
+
+2. Built-in Functions (18)
+
+These are globally available helper functions built directly into the language runtime:
+• Allocation: make, new
+• Collections: append, cap, copy, delete, len
+• Go 1.21+ Additions: clear, max, min
+• State & Concurrency: close, panic, recover
+• Complex Numbers: complex, imag, real
+• System Out: print, println
+
+3. Constants & Zero Values (4)
+
+• Booleans: true, false
+• Constant Generator: iota
+• Uninitialized Pointer/Reference: nil
