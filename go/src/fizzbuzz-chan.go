@@ -18,7 +18,7 @@ func fizzbuzz(i <-chan int, c chan<- any) {
 	if len(v) > 0 {
 		c <- v
 	} else {
-		c <- nil
+		c <- struct{}{}
 	}
 }
 
@@ -31,10 +31,10 @@ func main() {
 		c <- i
 
 		t := <-o
-		s, ok := t.(string)
-		if ok {
+		switch s := t.(type) {
+		case string:
 			fmt.Println(s)
-		} else {
+		case struct{}:
 			fmt.Println(i)
 		}
 	}
