@@ -6,26 +6,27 @@ import (
 	"fmt"
 )
 
-func fizzbuzz(n int, msg string, i <-chan int, c chan<- string) {
-	if (<-i)%n == 0 {
-		c <- msg
-	} else {
-		c <- ""
+func fizzbuzz(i <-chan int, c chan<- string) {
+	j := <-i
+	v := ""
+	if j%3 == 0 {
+		v += "fizz"
 	}
+	if j%5 == 0 {
+		v += "buzz"
+	}
+	c <- v
 }
 
 func main() {
 	c := make(chan int)
-	fiz := make(chan string)
-	buz := make(chan string)
+	o := make(chan string)
 
 	for i := 1; i <= 100; i++ {
-		go fizzbuzz(3, "fizz", c, fiz)
-		go fizzbuzz(5, "buzz", c, buz)
-		c <- i
+		go fizzbuzz(c, o)
 		c <- i
 
-		t := "" + <-fiz + <-buz
+		t := <-o
 		if len(t) > 0 {
 			fmt.Println(t)
 		} else {
