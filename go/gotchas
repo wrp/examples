@@ -1,0 +1,89 @@
+
+Gemini generated list of language "gotchas":
+
+
+1. The nil Interface Gotcha (The Hidden Trap)
+
+	This is widely considered the most dangerous trap in Go because it
+	compiles perfectly but crashes at runtime. An interface containing
+	a nil pointer is not itself nil.
+
+	~~~~~~~~~~
+	type MyError struct{}
+	func (e *MyError) Error() string { return "fail" }
+
+	func giveMeError() error {
+		var p *MyError = nil
+		return p // Returns an interface holding a nil pointer
+	}
+
+	func main() {
+		err := giveMeError()
+		if err != nil {
+			// This block executes! err is NOT nil, even though p was nil.
+			fmt.Println("This prints, and calling err.Error() might panic!")
+		}
+	}
+	~~~~~~~~~~
+
+
+	Why it's hated: It breaks intuitive logic. To Go, an interface is
+	a tuple of (Type, Value). Because the Type is set to *MyError, the
+	interface itself is considered initialized, even if the Value is
+	nil.
+
+
+
+2. Lack of set built-in (The Boilerplate Tax)
+
+	Go has a built-in map and a built-in slice, but no built-in
+	set.  If you want to keep track of unique items, you have
+	to abuse a map with empty structs:
+
+
+	~~~~~~~~~~
+	// The idiomatic way to make a "set" in Go
+	mySet := make(map[string]struct{})
+	mySet["item1"] = struct{}{} // Memory-efficient but ugly syntax
+
+	if _, exists := mySet["item1"]; exists { ... }
+	~~~~~~~~~~
+
+
+	Why it's hated: Using struct{} (which consumes 0 bytes of
+	memory) as a map value is a clever hack, but it results in
+	noisy, unreadable code just to do a basic computer science
+	task.
+
+
+3. append Modifying Underlying Arrays (The Silent Corruptor)
+
+	Slices in Go are just views into underlying arrays. If you slice a
+	slice and append to it, you might accidentally overwrite data in
+	your original slice if there is remaining capacity.
+
+	~~~~~~~~
+	a := []int{1, 2, 3, 4}
+	b := a[:2]     // b is [1, 2]
+	b = append(b, 99)
+	fmt.Println(a) // Prints [1, 2, 99, 4] — 'a' was silently mutated!
+	~~~~~~~~
+
+	Why it's hated: It introduces spooky action-at-a-distance.
+	You modify variable b, and variable a suddenly changes its
+	values because they share an underlying memory array under
+	the hood.
+
+4. Overloading for for Everything
+
+	Go only has one looping keyword: for. It has to serve as a standard loop, a while loop, and an infinite loop.
+
+	~~~~~~~~
+	for i := 0; i < 10; i++ {} // Standard
+	for condition {}           // While loop
+	for {}                     // Infinite loop
+	~~~~~~~~
+
+	While this keeps the language specification small, it forces
+	keywords to pull double duty and can feel restrictive to
+	developers used to explicit while or loop semantics.
