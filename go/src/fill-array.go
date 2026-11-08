@@ -11,7 +11,6 @@ import (
 var data [100]string
 
 func work(n string, w chan int, wg * sync.WaitGroup) {
-	wg.Add(1)
 	defer wg.Done()
 	fmt.Println(n)
 	i := <- w;
@@ -28,10 +27,12 @@ func main() {
 		buckets <- i
 	}
 
-	for _, i := range []string{"alice", "bob", "charlie", "doug", "edwina",
-			"fred", "greg", "harry", "indy", "jack"} {
+	names := []string{"alice", "bob", "charlie", "doug", "edwina",
+			"fred", "greg", "harry", "indy", "jack"}
+	for _, i := range names {
 		go work(i, buckets, &wg)
 	}
+	wg.Add(len(names))
 	wg.Wait()
 
 	for i, n := range data {
