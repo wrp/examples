@@ -11,13 +11,14 @@ import (
 var data [100]string
 
 func work(n string, w chan int, wg * sync.WaitGroup) {
+	wg.Add(1)
+	defer wg.Done()
 	fmt.Println(n)
 	i := <- w;
 	i *= 10
 	for j := 0; j < 10; j++ {
 		data[i + j] = n
 	}
-	wg.Done()
 }
 
 func main() {
@@ -29,7 +30,6 @@ func main() {
 
 	for _, i := range []string{"alice", "bob", "charlie", "doug", "edwina",
 			"fred", "greg", "harry", "indy", "jack"} {
-		wg.Add(1)
 		go work(i, buckets, &wg)
 	}
 	wg.Wait()
