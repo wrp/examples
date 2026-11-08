@@ -4,8 +4,13 @@ package main
 import "fmt"
 
 func main() {
+	type foo struct { a int; b string; }
 	var p func(...any) (int, error)
 	p = fmt.Println
+
+	f := foo { a: 5, b: "bob" }
+	fmt.Printf("with +: %+[1]v\twithout: %[1]v\n", f)
+
 	p("hello world")
 	p("hello", "world")      // Println does insert space
 
