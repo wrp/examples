@@ -9,7 +9,7 @@ func main() {
 	p = fmt.Println
 
 	f := foo { a: 5, b: "bob" }
-	fmt.Printf("with +: %+[1]v\twithout: %[1]v\n", f)
+	fmt.Printf("with +: %+[1]v\twith #: %#[1]v\tunadorned: %[1]v\n", f)
 
 	p("hello world")
 	p("hello", "world")      // Println does insert space
