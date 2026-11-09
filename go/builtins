@@ -1,0 +1,41 @@
+
+There are 18 builtin functions
+
+1. Sizing and Allocation
+
+• len(v): Returns the length of a collection or basic type. Works on slices, arrays, maps, strings, and channels.
+• cap(v): Returns the capacity of a slice, array, or channel (the maximum size it can reach without reallocating memory).
+• make(Type, size): Initializes and returns an operational slice, map, or channel. Unlike new, it returns the initialized type directly, not a pointer.
+• new(Type): Allocates zero-initialized memory for a type and returns a pointer to it (*Type).
+
+2. Collection Operations (Slices & Maps)
+
+• append(slice, elems...): Appends elements to the end of a slice, growing the slice dynamically if needed, and returns the updated slice.
+• copy(dst, src): Copies elements from a source slice to a destination slice and returns the number of elements copied.
+• delete(m, key): Removes the element associated with the specified key from a map.
+• clear(c): (Introduced in Go 1.21) Empties collections. For maps, it deletes all entries. For slices, it resets all elements to their zero value without changing the slice's length or capacity.
+
+3. Channel Management
+
+• close(c): Closes a channel, preventing any further values from being sent to it.
+
+4. Math & Comparisons
+
+• min(args...): (Introduced in Go 1.21) Accepts one or more arguments of any ordered type (integers, floats, strings) and returns the smallest value.
+• max(args...): (Introduced in Go 1.21) Accepts one or more arguments of any ordered type and returns the largest value.
+
+5. Complex Number Utilities
+
+• complex(r, i): Constructs a complex number from real and imaginary floating-point parts.
+• real(c): Extracts and returns the real part of a complex number.
+• imag(c): Extracts and returns the imaginary part of a complex number.
+
+6. Control Flow & Error Handling
+
+• panic(v): Stops ordinary control flow, begins panicking the current goroutine, and unwinds the stack.
+• recover(): Regains control of a panicking goroutine. It is only useful when called inside a deferred function.
+
+7. Low-Level Debugging
+
+• print(args...): Formats arguments and writes them to standard error. (Note: This is a low-level primitive; the standard library's fmt.Print should always be preferred for normal development).
+• println(args...): Formats arguments, adds spaces between them, appends a newline, and writes to standard error. (Similarly, fmt.Println is preferred
