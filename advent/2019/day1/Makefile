@@ -1,12 +1,14 @@
 .PHONY: all
-all: solve c-solve
+all: solve c-solve go-solve
 
 
 solve:
 	rustc solve.rs
 
+go-solve: solve.go
+	go build -o $@ solve.go
 
-c-solve:
+c-solve: solve.c
 	$(CC) solve.c -o $@
 
 zig-solve: solve.zig
