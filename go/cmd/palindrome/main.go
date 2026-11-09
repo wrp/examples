@@ -19,7 +19,7 @@ func is_palindrome(s string) bool {
 }
 
 func main() {
-	scanner := bufio.NewScanner(os.Stdin)
+	scanner := bufio.NewScanner(os.Stdin)  // scanf, input
 	for scanner.Scan() {
 		s := scanner.Text();
 		fmt.Printf("%s: %v\n", s, is_palindrome(s));
