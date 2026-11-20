@@ -1,3 +1,9 @@
+
+solve-go: solve.go
+	go build -o $@ $<
+
+
+
 solve: solve.rs solve.zig distance.c
 	set -x; \
 	zig build-exe solve.zig || \
