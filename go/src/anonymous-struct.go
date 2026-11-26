@@ -8,10 +8,12 @@ func main() {
 	diana := struct {
 		firstName, lastName string
 		age                 int
+		float32
 	}{
 		firstName: "Diana",
 		lastName:  "Zimmermann",
 		age:       30,
+		float32: 2.3,
 	}
 	fmt.Printf("diana = %+v\n", diana)
 // We can define a struct type without any field names. We call them anonymous fields.
