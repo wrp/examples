@@ -1,0 +1,7 @@
+#!/bin/sh
+
+url=https://api.massive.com
+
+for x; do
+	curl -Ssf "$url/$x?apiKey=${MASSIVE_API_KEY?}"
+done | jq . | less
