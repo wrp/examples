@@ -1,0 +1,8 @@
+#!/bin/sh
+
+url=https://api.massive.com/v3/reference/tickers
+
+for x; do
+	up=$(echo "$x" | tr '[[:lower:]]' '[[:upper:]]')
+	curl -Ssf "$url/${up}?apiKey=$MASSIVE_API_KEY"
+done | jq . | less
