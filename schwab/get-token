@@ -53,7 +53,7 @@ fi
 
 ACCESS_TOKEN=$(
 	curl -Ssf -X POST "https://${HOST}/v1/oauth/token" \
-		-H "Authorization: Basic $(printf "%s:%s" "$SCHWAB_APP_KEY" "$SCHWAB_APP_SECRET" |
+		-H "Authorization: Basic $(printf "%s:%s" "$SCHWAB_APP_KEY" "${SCHWAB_APP_SECRET?}" |
 		base64 | tr -d '\n')" \
 		-H "Content-Type: application/x-www-form-urlencoded" \
 		-d "grant_type=authorization_code" \
