@@ -1,70 +1,10 @@
 #!/bin/sh
 
-TMPDDIR=${TMPDIR:-/tmp}
 HOST=api.schwabapi.com
 
-trap 'rm $TMPDIR/schwab_key.pem $TMPDIR/schwab_cert.pem' 0
-
-# Generate a temporary self-signed cert
-if ! openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
-	-keyout ${TMPDIR}/schwab_key.pem -out $TMPDIR/schwab_cert.pem \
-	-subj "/CN=127.0.0.1" 2> /dev/null
-then
-	echo "Cannot create temporary cert!  Error message lost because openssl
-	echo does not provide a way to run quietly"
-	exit 1
-fi >&2
-
-
-# Get an ACCESS_TOKEN by authentiating via browser
 if test -z "$ACCESS_TOKEN"; then
-	open "https://${HOST}/v1/oauth/authorize?client_id=${SCHWAB_APP_KEY?}&redirect_uri=https://127.0.0.1"
-	AUTH_CODE=$(sudo python3 -c "$( sed -e 's/^.//' <<- EOP
-		.import http.server, ssl, urllib.parse
-		.import os
-
-		.class Handler(http.server.BaseHTTPRequestHandler):
-		.        def do_GET(self):
-		.               qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-		.               if "code" in qs:
-		.                       print(qs["code"][0])
-		.                       self.send_response(200)
-		.                       self.end_headers()
-		.                       self.wfile.write(b"Code captured. You can close this tab.")
-		.                       raise SystemExit(0)
-		.               self.send_response(404)
-		.               self.end_headers()
-		.        def log_message(self, *args): pass
-
-		.dir = os.getenv("TMPDIR", "/tmp")
-		.ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-		.ctx.load_cert_chain(dir + "/schwab_cert.pem", dir + "/schwab_key.pem")
-		.httpd = http.server.HTTPServer(("127.0.0.1", 443), Handler)
-		.httpd.socket = ctx.wrap_socket(httpd.socket, server_side=True)
-		.httpd.serve_forever()
-		EOP
-	)") || exit 1
-
-	if test -z "$AUTH_CODE"; then
-		echo Could not get auth code >&2
-		exit 1
-	fi
-
-	echo using auth code: $AUTH_CODE
-
-	ACCESS_TOKEN=$(
-		curl -Ssf -X POST "https://${HOST}/v1/oauth/token" \
-			-H "Authorization: Basic $(printf "%s:%s" "$SCHWAB_APP_KEY" "$SCHWAB_APP_SECRET" |
-			base64 | tr -d '\n')" \
-			-H "Content-Type: application/x-www-form-urlencoded" \
-			-d "grant_type=authorization_code" \
-			-d "code=$AUTH_CODE" \
-			-d "redirect_uri=https://127.0.0.1" | tr , \\n | tr -d '"' |
-		awk '$1 == "access_token"{print $2}' FS=:
-	)
-	echo using token: $ACCESS_TOKEN
+	ACCESS_TOKEN=$(get-token)
 fi
-
 
 curl -s -X GET "https://${HOST}/trader/v1/accounts?fields=positions" \
 	-H "Authorization: Bearer $ACCESS_TOKEN" \
