@@ -68,4 +68,4 @@ fi
 
 curl -s -X GET "https://${HOST}/trader/v1/accounts?fields=positions" \
 	-H "Authorization: Bearer $ACCESS_TOKEN" \
-	-H "Accept: application/json"
+	-H "Accept: application/json" | jq .
