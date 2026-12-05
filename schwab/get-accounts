@@ -1,0 +1,11 @@
+#!/bin/sh
+
+HOST=api.schwabapi.com
+
+if test -z "$ACCESS_TOKEN"; then
+	ACCESS_TOKEN=$(get-token)
+fi
+
+curl -s -X GET "https://${HOST}/trader/v1/accounts/accountNumbers" \
+	-H "Authorization: Bearer $ACCESS_TOKEN" \
+	-H "Accept: application/json" | jq .

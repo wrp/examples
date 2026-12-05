@@ -1,0 +1,15 @@
+#!/bin/sh
+
+HOST=api.schwabapi.com
+
+if test -z "$ACCESS_TOKEN"; then
+	ACCESS_TOKEN=$(get-token)
+fi
+
+curl -s -G "https://${HOST}/trader/v1/$1" \
+	-H "Authorization: Bearer $ACCESS_TOKEN" \
+	-H "Accept: application/json" \
+	--data-urlencode "startDate=2026-10-30T00:00:00.000Z" \
+	--data-urlencode "endDate=2026-12-04T23:59:59.999Z" \
+	--data-urlencode "types=RECEIVE_AND_DELIVER" \
+	| jq .
