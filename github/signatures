@@ -1,0 +1,11 @@
+
+To import gpg keys for a repo:
+
+gh api repos/{owner}/{repo}/contributors --paginate --jq '.[].login' | while read user; do
+	gh api "users/$user/gpg_keys" --jq '.[].raw_key' | gpg --import
+done
+
+
+the {owner} and {repo} strings are literal, and the gh tool uses correct
+values for the current working directory.  you can replace them with
+concrete values as well.
