@@ -19,3 +19,5 @@ $ openssl pkcs12 -in ${file?}.p12 -nodes -nocerts -out ${file?}.key
 $ openssl pkcs12 -in ${file?}.p12 -nodes -nokeys -out ${file?}.pem
 
 openssl sha1 "$file"  # Compute sha-1 digest of a file
+
+openssl dgst -sha256 $path   # Compute a sha256 sha-256 sum
