@@ -33,3 +33,6 @@ git branch --list -r "${remote}/*"    # Show local remote-tracking branches
 
 # Reset branch to upstream
 git reset --hard @{u}   # @{u} is abbreviation for upstream branch
+
+# Get the name of the remote that HEAD is tracking
+git config branch.$(git symbolic-ref --short HEAD).remote
