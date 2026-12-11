@@ -20,8 +20,11 @@ commit messages:
 	Keep lines in the Body under 72 characters.
 	Keep summaries under 50 characters.
 	Do not add "Generated with Claude Code" or robot emojis.
-	If the git config core.claude-attributions is "no" (or falsey, or unset),
-		do not add any Claude-related trailers or attribution to commits.
+	Do use a Coding-Agent trailer which specifies the model, unless the git-config
+		core.claude-attributions is "no" (or falsey, or unset), in which case do
+		not add any Claude-related trailers or attributions.
+
+
 
 
 Succeed quitely, fail loudly.  Avoid extraneous echo command and the like.  They are noise.
