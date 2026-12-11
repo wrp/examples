@@ -53,12 +53,11 @@ jq -cr '[.cwd, .workspace.current_dir, .workspace.project_dir] | @tsv' | {
 		wc="${red}curr: ${yellow}$ws_cur "
 	fi
 
-	printf '%s%s%s%s%s\n' \
+	printf '%s%s%s%s%s%s\n' \
 		"${ws}" \
 		"${wc}" \
 		"${green}cwd: ${cyan}${pwd}" \
 		"${branch:+${yellow}@}" \
-		"${branch:+${blue}$branch}"
-
-	tput sgr0
+		"${branch:+${blue}$branch}" \
+		"$(tput sgr0)"
 }
