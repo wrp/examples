@@ -13,6 +13,8 @@ gpg --generate-key                              # create a signing key
 
 To cache a password for a key:
 echo "gpgsign" | gpg --pinentry-mode ask --local-user XXXXXXXXXXXXXXXX  --sign > /dev/null
+or:
+echo foo | gpg --clearsign    # print the key that is used
 
 You can set a default key with:
 printf 'default-key XXXXXXXXXXXXXXXX\n' >> ~/.gnupg/gpg.conf
