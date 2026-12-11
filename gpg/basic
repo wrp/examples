@@ -10,3 +10,11 @@ gpg-connect-agent reloadagent /bye
 gpg --no-symkey-cache -c ${file} > ${file}.gpg  # encrypt w/symmetric key
 gpg -d ${file}.gpg                              # decrypt w/symmetric key
 gpg --generate-key                              # create a signing key
+
+To cache a password for a key:
+echo "gpgsign" | gpg --pinentry-mode ask --local-user XXXXXXXXXXXXXXXX  --sign > /dev/null
+
+You can set a default key with:
+printf 'default-key XXXXXXXXXXXXXXXX\n' >> ~/.gnupg/gpg.conf
+
+"ask" is the default pinentry-mode, so not really necessary
