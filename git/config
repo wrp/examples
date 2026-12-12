@@ -21,3 +21,7 @@ GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM
 	$HOME/.gitconfig nor $XDG_CONFIG_HOME/git/config will be read. Can
 	be set to /dev/null to skip reading configuration files of the
 	respective level.
+
+# To set a config for a directory hierarchy, you can do:
+[includeIf "gitdir:p/a/t/h/"]   # Can start with ~, must end with /
+	path = p/a/t/h/$base    # $base is arbitrarty, perhaps .gitconfig
