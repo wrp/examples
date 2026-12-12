@@ -22,9 +22,9 @@ commit messages:
 	Do not add "Generated with Claude Code" or robot emojis.
 	Do use a Coding-Agent trailer which specifies the model, unless the git-config
 		core.claude-attributions is "no" (or falsey, or unset), in which case do
-		not add any Claude-related trailers or attributions.
-
-
+		not add any Claude-related trailers or attributions.  Never use
+		Co-Authored-By to refer to a coding agent; that trailer is reserved
+		for human authors.
 
 
 Succeed quitely, fail loudly.  Avoid extraneous echo command and the like.  They are noise.
