@@ -1,4 +1,3 @@
-# Put this file in ~/CLAUDE.md to set preferences on new sessions
 
 When displaying code, render tabs with 8 spaces of visual indentation.
 
