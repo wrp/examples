@@ -7,3 +7,10 @@ is already wonky.
 
 Type <ctrl>o  to get transcript mode, which enables scrollback.  Quit
 transcript mode with q or <esc>
+
+
+Sample commands:
+/compact
+/rewind
+/goal
+/schedule
