@@ -3,10 +3,7 @@ LEN ?= 12
 .PHONY: password passwd
 passwd: password
 password:
-	@perl -E 'my $$k = ""; \
-	my $$a = "ABCDEFGHJKMNPQRSTUVWXYZ"; \
-	my @s = (split(//, $$a . lc $$a), 2..9);  \
-	$$k .= $$s[rand @s] for 1..$(LEN); say $$k' \
+	@perl -E '@s = ((grep !/[ilo]/i, "A".."Z", "a".."z"), 2..9); say map $$s[rand @s], 1..$(LEN)' \
 	| while read line; do \
 		env <&- | grep -q '^V=' && printf '%s\n' "$$line" >&2; \
 		if env <&- | grep -q TMUX; then \
