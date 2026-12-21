@@ -98,12 +98,12 @@ To move window:
 
 
 To move a pane between sessions, go to the destination pane:
-tmux join-pane -s ${src_pane}  # Note: raw "2" means current window, pane 2.  Use ":2" to grab pane in window 2.
+tmux join-pane -s ${src_pane}  # Note: raw "2" means window 2 of current session.  Use "2.1" to grab pane 1 in window 2.
 # Where src-pane is [{session}:]{window}[.{pane}]
 # eg:
-tmux join-pane -s :2     # Split current window and insert pane from window 2.  Focus moves to added pane.
+tmux join-pane -s 2      # Split current window and insert pane 0 from window 2.  Focus moves to added pane.
 tmux join-pane -s 2.1    # Split current window and insert pane witn index 1 from window 2
-tmux join-pane -s name-of-session:2.1  # Split current window and insert pane witn index 1 from window 2 of session name-of-session
+tmux join-pane -s name:2.1  # Split current window and insert pane 1 from window 2 of session name
 
 
 
