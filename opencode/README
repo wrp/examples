@@ -1,1 +1,2 @@
-opencode.jsonc is a sample config that seems to do what I want
+opencode.jsonc is a sample config that seems to do what I want.  It should
+go in $XDG_CONFIG_HOME/opencode/opencode.jsonc
