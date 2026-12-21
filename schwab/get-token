@@ -5,6 +5,15 @@
 : ${TMPDIR:=/tmp}
 HOST=api.schwabapi.com
 
+if test -z "$SCHWAB_APP_KEY"; then
+	echo "SCHWAB_APP_KEY is unset" >&2
+	exit 1
+fi
+if test -z "$SCHWAB_APP_SECRET"; then
+	echo "SCHWAB_APP_SECRET is unset" >&2
+	exit 1
+fi
+
 trap 'rm $TMPDIR/schwab_key.pem $TMPDIR/schwab_cert.pem' 0
 
 # Generate a temporary self-signed cert
