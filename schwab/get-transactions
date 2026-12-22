@@ -1,0 +1,14 @@
+#!/bin/sh
+
+HOST=api.schwabapi.com
+
+if test -z "$ACCESS_TOKEN"; then
+	ACCESS_TOKEN=$(get-token)
+fi
+
+./get-accounts |
+jq -r '.[].hashValue' |
+while read acct; do
+	ACCESS_TOKEN="$ACCESS_TOKEN" ./get \
+	accounts/$acct/transactions
+done
