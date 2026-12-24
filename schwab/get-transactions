@@ -6,9 +6,15 @@ if test -z "$ACCESS_TOKEN"; then
 	ACCESS_TOKEN=$(get-token)
 fi
 
-./get-accounts |
-jq -r '.[].hashValue' |
-while read acct; do
-	ACCESS_TOKEN="$ACCESS_TOKEN" ./get \
-	accounts/$acct/transactions
-done
+./get-accounts \
+	| jq -r '.[].hashValue' \
+	| while read acct; do
+		curl -s \
+			-G "https://${HOST}/trader/v1/$1" \
+			-H "Authorization: Bearer $ACCESS_TOKEN" \
+			-H "Accept: application/json" \
+			--data-urlencode "startDate=${start-2026-12-01T00:00:00.000Z}" \
+			--data-urlencode "endDate=${end-2026-12-31T23:59:59.999Z}" \
+			--data-urlencode "types=RECEIVE_AND_DELIVER"
+		;
+	done
