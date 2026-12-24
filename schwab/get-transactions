@@ -15,6 +15,5 @@ fi
 			-H "Accept: application/json" \
 			--data-urlencode "startDate=${start-2026-12-01T00:00:00.000Z}" \
 			--data-urlencode "endDate=${end-2026-12-31T23:59:59.999Z}" \
-			--data-urlencode "types=RECEIVE_AND_DELIVER"
 		;
 	done
