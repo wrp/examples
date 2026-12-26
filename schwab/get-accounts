@@ -1,9 +1,10 @@
 #!/bin/sh
 
 HOST=api.schwabapi.com
+base=$(dirname "$0")
 
 if test -z "$ACCESS_TOKEN"; then
-	ACCESS_TOKEN=$(get-token)
+	ACCESS_TOKEN=$("$base"/get-token)
 fi
 
 curl -s -X GET "https://${HOST}/trader/v1/accounts/accountNumbers" \
