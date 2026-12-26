@@ -1,11 +1,9 @@
-# Get list of files from a package
-dpkg-query -L ${package?}
 
-# Find the package that owns a file
-dpkg -S ${full_path}
 
-# List files in a .deb
-dpkc -c ${path}.deb
+dpkg -s ${package?}          # Report status of specified package
+dpkg-query -L ${package?}    # Get list of files from a package
+dpkg -S ${full_path}         # Find the package that owns a file
+dpkc -c ${path}.deb          # List files in a .deb
 
 
 # apt related commands (these don't really belong here)
