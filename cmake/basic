@@ -1,4 +1,9 @@
 
+cmake -B ${builddir?} -DCMAKE_INSTALL_PREFIX=${prefix?}
+cmake --build ${builddir}
+cmake --install ${builddir}
+
+
 common flags
 CMAKE_BUILD_TYPE=Debug
 CMAKE_INSTALL_PREFIX:PATH=$DESTDIR
