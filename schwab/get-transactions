@@ -1,5 +1,11 @@
 #!/bin/sh
 
+# Note: this endpoint is fantastically stupid.  The response includes a
+# field instrument.closingPrice which is the closing price of the
+# instrument *on the day of the query*.  So if you query the endpoint
+# for a given date range, the response will (likely) change every day.
+# What a stupid API!
+
 HOST=api.schwabapi.com
 base=$(dirname "$0")
 
