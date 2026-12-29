@@ -1,0 +1,180 @@
+git-lfs keeps large files out of git's object database.  Git
+stores a small pointer file; the content is a plain file under
+lfs/objects in the git directory, named by its oid.
+
+Tested with git-lfs 3.8.1
+
+
+Setup without touching the global config
+----------------------------------------
+
+"git lfs install" normally writes filter settings to the global
+git config and installs hooks (pre-push and others).  Note that
+if you already have hooks set, the behavior is pathological; the
+install will modify your user config, but fail with some instructions
+about how to override the hook. To avoid modifying global (user)
+config, use the per-repo form:
+
+    git lfs install --local --skip-repo
+
+--local puts the filter settings in .git/config and --skip-repo
+skips the hooks.  Two consequences:
+
+  - Without the pre-push hook, "git push" does not upload the
+    large files.  Run "git lfs push" as well.
+  - A fresh clone checks out pointers, not content, until the
+    same command and "git lfs pull" are run in it.
+
+
+Create a repo using local storage for lfs
+------------
+
+    cd "$(mktemp -d)"
+    git init work
+    git init --bare hub.git
+    cd work
+    git lfs install --local --skip-repo
+    git lfs track '*.bin'
+    head -c 1048576 /dev/urandom > big.bin
+    git add .gitattributes big.bin
+    git commit -m 'Add a large file'
+
+"git lfs track" writes this line to .gitattributes:
+
+    *.bin filter=lfs diff=lfs merge=lfs -text
+
+What git stores for big.bin is a 132 byte pointer:
+
+    git cat-file -p HEAD:big.bin
+
+    version https://git-lfs.github.com/spec/v1
+    oid sha256:166a6db7c1c78014f7ea23f3ad4245ebc8996e48...
+    size 1048576
+
+The content is a file named by that oid:
+
+    find .git/lfs/objects -type f
+
+    .git/lfs/objects/16/6a/166a6db7c1c78014f7ea23f3ad4245eb...
+
+Push to a local remote.  With no lfs.url configured, the content
+goes into the remote's own lfs/objects, next to its git data:
+
+    git remote add origin ../hub.git
+    git lfs push origin main
+    git push -u origin main
+    find ../hub.git/lfs/objects -type f
+
+Clone it.  big.bin is the pointer after the clone and the real
+file after the pull:
+
+    cd ..
+    git clone hub.git copy
+    cd copy
+    git lfs install --local --skip-repo
+    git lfs pull
+
+A repository is therefore self-contained for local use: git-lfs
+finds the content from wherever the remote is.  This only works
+for paths and file:// URLs.  Over https or ssh the host has to
+run an LFS server.
+
+
+Transport
+---------
+
+Git itself never carries lfs/objects.  A bundle or a pack holds
+only the pointers.  The simplest way to move everything is to
+tar the git directory:
+
+    cd ..
+    COPYFILE_DISABLE=1 tar -czf work.tar.gz work/.git
+
+The recipient extracts it and restores the working tree.  No
+install command is needed, because .git/config travels in the
+archive:
+
+    mkdir rx
+    tar -C rx -xzf work.tar.gz
+    cd rx/work
+    git restore .
+
+They could also clone from rx/work as in the walk-through.
+
+COPYFILE_DISABLE=1 stops macOS tar from adding "._" AppleDouble
+entries for extended attributes.
+
+A bundle plus a copy of the content also works.  "git lfs
+checkout" fills in the working tree from .git/lfs/objects
+without contacting any remote:
+
+    cd ../../work
+    git bundle create ../work.bundle --all
+    cd ..
+    GIT_LFS_SKIP_SMUDGE=1 git clone work.bundle fromb
+    cp -R work/.git/lfs fromb/.git/
+    cd fromb
+    git lfs install --local --skip-repo
+    git lfs checkout
+
+GIT_LFS_SKIP_SMUDGE=1 stops a globally configured filter from
+trying to download during the clone.
+
+
+A separate store
+----------------
+
+A committed .lfsconfig can point the content somewhere else:
+
+    cd ..
+    git init --bare store.git
+    cd work
+    git config -f .lfsconfig lfs.url "file://$(cd .. && pwd)/store.git"
+    git add .lfsconfig
+    git commit -m 'Keep large files in a separate store'
+    git lfs push --all origin
+    find ../store.git/lfs/objects -type f
+
+  - The store has to be a git repository.  The file transport
+    runs "git rev-parse --git-dir" there and uses lfs/objects
+    inside it.  The git side of the store stays empty.
+  - The URL is an absolute path, so it only works on this
+    machine.  lfs.url in the local config overrides .lfsconfig.
+
+
+Listing objects
+---------------
+
+Content present in a repository or store, by oid:
+
+    find .git/lfs/objects -type f
+
+The oid, path and size of every large file in the history:
+
+    git lfs ls-files --all --long --size
+
+Git objects, loose and packed.  This never includes the large
+file content, which is not in git's object database and is never
+packed:
+
+    git cat-file --batch-all-objects --batch-check
+
+
+Things that do not work
+-----------------------
+
+  - Pointing lfs.url at a tarball, or at a plain directory that
+    holds lfs/objects.  The file transport insists on a git
+    repository.  A custom transfer agent
+    (lfs.customtransfer.NAME.path) could read a tarball; not
+    tried.
+  - "git clone" or "git bundle" of a store.  The clone is empty
+    and the bundle fails with "Refusing to create empty bundle".
+
+
+Notes
+-----
+
+  - file:// support came from git-lfs pull request 3748 (2019),
+    which fixed issue 3742: pushing to another repository on the
+    same machine.
