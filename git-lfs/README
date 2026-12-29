@@ -69,7 +69,7 @@ Clone it.  big.bin is the pointer after the clone and the real
 file after the pull:
 
     cd ..
-    git clone hub.git copy
+    git clone hub.git copy   # may want/need '-c lfs.url= '
     cd copy
     git lfs install --local --skip-repo
     git lfs pull
