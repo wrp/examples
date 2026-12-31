@@ -1,3 +1,8 @@
 
-# Really, the only thing you need to know about gnome:
-gnome-session-quit --force
+gnome-session-quit --force  # Quit gnome
+
+gsettings list-recursively org.gnome.desktop.wm.keybindings  # List all gnome key-bindings
+
+# Set keybindings for workspace movement on kinesis
+gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-left "['<Alt><Shift>Left']"
+gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-right "['<Alt><Shift>Right']"
