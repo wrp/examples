@@ -1,0 +1,8 @@
+# github stores information about forks locally:
+
+gh api repos/$user/$repo --jq '"\(.fork) \(.parent.full_name)"'
+
+if you use gh to clone the repo you will get a remote named 'upstream'
+that refers to the fork and a configuration setting for the remote:
+remote.upstream.gh-resolved  (only one remote should have gh-resolved
+set, and it will either be "base" or a url to another repo)
